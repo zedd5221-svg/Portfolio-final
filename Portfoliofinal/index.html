@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio - Visual Studio Code</title>
+    <link rel="stylesheet" href="Components/Styles/mainstyle.css">
+</head>
+<body class="dark">
+    <!-- Title Bar -->
+    <div class="title-bar">
+        <div style="display: flex; align-items: center; gap: 8px;">
+            <div class="window-controls">
+                <div class="window-control close"></div>
+                <div class="window-control minimize"></div>
+                <div class="window-control maximize"></div>
+            </div>
+            <span>My Portfolio - Visual Studio Code</span>
+        </div>
+    </div>
+
+    <!-- Menu Bar -->
+    <div class="menu-bar">
+        <div class="menu-items">
+            <span class="menu-item">File</span>
+            <span class="menu-item">Edit</span>
+            <span class="menu-item">View</span>
+            <span class="menu-item">Go</span>
+            <span class="menu-item">Run</span>
+            <span class="menu-item">Terminal</span>
+            <span class="menu-item">Help</span>
+        </div>
+        <button class="theme-toggle" onclick="toggleTheme()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 18c-3.3 0-6-2.7-6-6s2.7-6 6-6 6 2.7 6 6-2.7 6-6 6zm0-10c-2.2 0-4 1.8-4 4s1.8 4 4 4 4-1.8 4-4-1.8-4-4-4z"/>
+                <path d="m6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.79zM1 10.5h3v2H1zM11 .55h2V3.5h-2zm8.04 2.495l1.408 1.407-1.79 1.79-1.407-1.408zm-1.8 15.115l1.79 1.8 1.41-1.41-1.8-1.79zM20 10.5h3v2h-3zm-8-5h2v2.95h-2zm0 15.5h2V19.5h-2z"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Activity Bar -->
+        <div class="activity-bar">
+            <svg class="activity-icon active" viewBox="0 0 24 24">
+                <path d="M10 4H4c-1.11 0-2 .89-2 2v12c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2h-8l-2-2z"/>
+            </svg>
+            <svg class="activity-icon" viewBox="0 0 24 24">
+                <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+            </svg>
+            <svg class="activity-icon" viewBox="0 0 24 24">
+                <path d="M6 2c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 2 2h8l6-6V4c0-1.1-.9-2-2-2H6zm7 7V3.5L18.5 9H13z"/>
+            </svg>
+            <svg class="activity-icon" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z"/>
+            </svg>
+            <svg class="activity-icon" viewBox="0 0 24 24" style="margin-top: auto;">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+            </svg>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <span>EXPLORER</span>
+                <button class="close-btn" onclick="toggleSidebar()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="file-explorer">
+                <div class="folder-title">PORTFOLIO</div>
+                <div class="file-item active" onclick="switchTab('about.js')">
+                    <div class="language-dot" style="background-color: #f7df1e;"></div>
+                    <svg class="file-icon" viewBox="0 0 24 24">
+                        <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+                    </svg>
+                    <span>about.js</span>
+                </div>
+                <div class="file-item" onclick="switchTab('projects.tsx')">
+                    <div class="language-dot" style="background-color: #3178c6;"></div>
+                    <svg class="file-icon" viewBox="0 0 24 24">
+                        <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+                    </svg>
+                    <span>projects.tsx</span>
+                </div>
+                <div class="file-item" onclick="switchTab('experience.py')">
+                    <div class="language-dot" style="background-color: #3776ab;"></div>
+                    <svg class="file-icon" viewBox="0 0 24 24">
+                        <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+                    </svg>
+                    <span>experience.py</span>
+                </div>
+                <div class="file-item" onclick="switchTab('contact.html')">
+                    <div class="language-dot" style="background-color: #e34f26;"></div>
+                    <svg class="file-icon" viewBox="0 0 24 24">
+                        <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+                    </svg>
+                    <span>contact.html</span>
+                </div>
+                <div class="file-item" onclick="switchTab('skills.json')">
+                    <div class="language-dot" style="background-color: #00d8ff;"></div>
+                    <svg class="file-icon" viewBox="0 0 24 24">
+                        <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+                    </svg>
+                    <span>skills.json</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Editor Area -->
+        <div class="editor-area">
+            <!-- Tab Bar -->
+            <div class="tab-bar">
+                <button class="menu-toggle" onclick="toggleSidebar()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+                    </svg>
+                </button>
+                <div class="tab active" data-tab="about.js">
+                    <div class="language-dot" style="background-color: #f7df1e;"></div>
+                    <span>about.js</span>
+                    <svg class="tab-close" viewBox="0 0 24 24">
+                        <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                    </svg>
+                </div>
+                <div class="tab" data-tab="projects.tsx">
+                    <div class="language-dot" style="background-color: #3178c6;"></div>
+                    <span>projects.tsx</span>
+                    <svg class="tab-close" viewBox="0 0 24 24">
+                        <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                    </svg>
+                </div>
+                <div class="tab" data-tab="experience.py">
+                    <div class="language-dot" style="background-color: #3776ab;"></div>
+                    <span>experience.py</span>
+                    <svg class="tab-close" viewBox="0 0 24 24">
+                        <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                    </svg>
+                </div>
+                <div class="tab" data-tab="contact.html">
+                    <div class="language-dot" style="background-color: #e34f26;"></div>
+                    <span>contact.html</span>
+                    <svg class="tab-close" viewBox="0 0 24 24">
+                        <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                    </svg>
+                </div>
+                <div class="tab" data-tab="skills.json">
+                    <div class="language-dot" style="background-color: #00d8ff;"></div>
+                    <span>skills.json</span>
+                    <svg class="tab-close" viewBox="0 0 24 24">
+                        <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Editor Content -->
+            <div class="editor-content">
+                <!-- About.js Content -->
+                <div id="about-content" class="code-container">
+                    <div class="line-numbers">
+                        <div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div><div>8</div><div>9</div><div>10</div>
+                        <div>11</div><div>12</div><div>13</div><div>14</div><div>15</div><div>16</div><div>17</div><div>18</div><div>19</div><div>20</div>
+                        <div>21</div><div>22</div><div>23</div><div>24</div><div>25</div><div>26</div><div>27</div><div>28</div><div>29</div><div>30</div>
+                        <div>31</div><div>32</div><div>33</div><div>34</div><div>35</div><div>36</div><div>37</div><div>38</div><div>39</div><div>40</div>
+                    </div>
+                    <div class="code-content">
+                        <div class="code-line">
+                            <span class="keyword">const</span> <span class="property">developer</span> <span class="punctuation">=</span> <span class="punctuation">{</span>
+                        </div>
+                        <div class="code-line" style="margin-left: 16px;">
+                            <span class="property">name</span><span class="punctuation">:</span> <span class="string">"Your Name"</span><span class="punctuation">,</span>
+                        </div>
+                        <div class="code-line" style="margin-left: 16px;">
+                            <span class="property">title</span><span class="punctuation">:</span> <span class="string">"Full Stack Developer"</span><span class="punctuation">,</span>
+                        </div>
+                        <div class="code-line" style="margin-left: 16px;">
+                            <span class="property">location</span><span class="punctuation">:</span> <span class="string">"Your City, Country"</span><span class="punctuation">,</span>
+                        </div>
+                        <div class="code-line" style="margin-left: 16px;">
+                            <span class="property">bio</span><span class="punctuation">:</span> <span class="string">`</span>
+                        </div>
+                        <div class="code-line" style="margin-left: 32px;">
+                            <span class="string">Passionate developer with expertise in modern web technologies.</span>
+                        </div>
+                        <div class="code-line" style="margin-left: 32px;">
+                            <span class="string">I love creating beautiful, functional applications that solve</span>
+                        </div>
+                        <div class="code-line" style="margin-left: 32px;">
+                            <span class="string">real-world problems. When I'm not coding, you can find me</span>
+                        </div>
+                        <div class="code-line" style="margin-left: 32px;">
+                            <span class="string">exploring new technologies or contributing to open source projects.</span>
+                        </div>
+                        <div class="code-line" style="margin-left: 16px;">
+                            <span class="string">`</span><span class="punctuation">,</span>
+                        </div>
+                        <div class="code-line" style="margin-left: 16px;">
+                            <span class="property">skills</span><span class="punctuation">:</span> <span class="punctuation">[</span>
+                        </div>
+                        <div class="code-line" style="margin-left: 32px;">
+                            <span class="string">"JavaScript"</span><span class="punctuation">,</span>
+                        </div>
+                        <div class="code-line" style="margin-left: 32px;">
+                            <span class="string">"TypeScript"</span><span class="punctuation">,</span>
+                        </div>
+                        <div class="code-line" style="margin-left: 32px;">
+                            <span class="string">"React"</span><span class="punctuation">,</span>
+                        </div>
+                        <div class="code-line" style="margin-left: 32px;">
+                            <span class="string">"Node.js"</span><span class="punctuation">,</span>
+                        </div>
+                        <div class="code-line" style="margin-left: 32px;">
+                            <span class="string">"Python"</span><span class="punctuation">,</span>
+                        </div>
+                        <div class="code-line" style="margin-left: 32px;">
+                            <span class="string">"HTML/CSS"</span><span class="punctuation">,</span>
+                        </div>
+                        <div class="code-line" style="margin-left: 32px;">
+                            <span class="string">"MongoDB"</span><span class="punctuation">,</span>
+                        </div>
+                        <div class="code-line" style="margin-left: 32px;">
+                            <span class="string">"PostgreSQL"</span>
+                        </div>
+                        <div class="code-line" style="margin-left: 16px;">
+                            <span class="punctuation">],</span>
+                        </div>
+                        <div class="code-line" style="margin-left: 16px;">
+                            <span class="property">contact</span><span class="punctuation">:</span> <span class="punctuation">{</span>
+                        </div>
+                        <div class="code-line" style="margin-left: 32px;">
+                            <span class="property">email</span><span class="punctuation">:</span> <span class="string">"your.email@example.com"</span><span class="punctuation">,</span>
+                        </div>
+                        <div class="code-line" style="margin-left: 32px;">
+                            <span class="property">github</span><span class="punctuation">:</span> <span class="string">"https://github.com/yourusername"</span><span class="punctuation">,</span>
+                        </div>
+                        <div class="code-line" style="margin-left: 32px;">
+                            <span class="property">linkedin</span><span class="punctuation">:</span> <span class="string">"https://linkedin.com/in/yourusername"</span>
+                        </div>
+                        <div class="code-line" style="margin-left: 16px;">
+                            <span class="punctuation">}</span>
+                        </div>
+                        <div class="code-line">
+                            <span class="punctuation">};</span>
+                        </div>
+                        <div class="code-line"></div>
+                        <div class="code-line">
+                            <span class="comment">// Let's build something amazing together!</span>
+                        </div>
+                        <div class="code-line">
+                            <span class="property">console</span><span class="punctuation">.</span><span class="function">log</span><span class="punctuation">(</span><span class="string">"Welcome to my portfolio!"</span><span class="punctuation">);</span>
+                        </div>
+                        <div class="code-line"></div>
+                        <div class="code-line">
+                            <span class="keyword">export</span> <span class="keyword">default</span> <span class="property">developer</span><span class="punctuation">;</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Empty Content for other tabs -->
+                <div id="empty-content" class="empty-state" style="display: none;">
+                    <svg class="empty-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+                    </svg>
+                    <h3>This file is empty</h3>
+                    <p>Content coming soon...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Status Bar -->
+    <div class="status-bar">
+        <div class="status-left">
+            <div class="status-item">
+                <svg class="status-icon" viewBox="0 0 24 24">
+                    <path d="M6 2c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 2 2h8l6-6V4c0-1.1-.9-2-2-2H6zm7 7V3.5L18.5 9H13z"/>
+                </svg>
+                <span>main</span>
+            </div>
+            <div class="status-item">
+                <div class="git-indicator"></div>
+                <span>Portfolio v1.0.0</span>
+            </div>
+        </div>
+        <div class="status-right">
+            <span>Ln 23, Col 16</span>
+            <span>Spaces: 2</span>
+            <span>UTF-8</span>
+            <span>JavaScript</span>
+            <span>🔥 Ready to code</span>
+        </div>
+    </div>
+
+    <script>
+        let currentTab = 'about.js';
+        let isDarkMode = true;
+        let sidebarCollapsed = window.innerWidth < 768;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            updateSidebarVisibility();
+            window.addEventListener('resize', function() {
+                if (window.innerWidth < 768) {
+                    sidebarCollapsed = true;
+                } else {
+                    sidebarCollapsed = false;
+                }
+                updateSidebarVisibility();
+            });
+        });
+
+        function toggleTheme() {
+            const body = document.body;
+            isDarkMode = !isDarkMode;
+            
+            if (isDarkMode) {
+                body.className = 'dark';
+            } else {
+                body.className = 'light';
+            }
+            
+            // Update theme toggle icon
+            const themeButton = document.querySelector('.theme-toggle');
+            const icon = themeButton.querySelector('svg');
+            
+            if (isDarkMode) {
+                // Sun icon for dark mode
+                icon.innerHTML = `
+                    <path d="M12 18c-3.3 0-6-2.7-6-6s2.7-6 6-6 6 2.7 6 6-2.7 6-6 6zm0-10c-2.2 0-4 1.8-4 4s1.8 4 4 4 4-1.8 4-4-1.8-4-4-4z"/>
+                    <path d="m6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.79zM1 10.5h3v2H1zM11 .55h2V3.5h-2zm8.04 2.495l1.408 1.407-1.79 1.79-1.407-1.408zm-1.8 15.115l1.79 1.8 1.41-1.41-1.8-1.79zM20 10.5h3v2h-3zm-8-5h2v2.95h-2zm0 15.5h2V19.5h-2z"/>
+                `;
+            } else {
+                // Moon icon for light mode
+                icon.innerHTML = `
+                    <path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                `;
+            }
+        }
+
+        function toggleSidebar() {
+            sidebarCollapsed = !sidebarCollapsed;
+            updateSidebarVisibility();
+        }
+
+        function updateSidebarVisibility() {
+            const sidebar = document.getElementById('sidebar');
+            if (sidebarCollapsed) {
+                sidebar.classList.add('collapsed');
+            } else {
+                sidebar.classList.remove('collapsed');
+            }
+        }
+
+        function switchTab(tabName) {
+            // Update active tab in sidebar
+            document.querySelectorAll('.file-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.target.closest('.file-item').classList.add('active');
+
+            // Update active tab in tab bar
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelector(`[data-tab="${tabName}"]`).classList.add('active');
+
+            // Update content
+            currentTab = tabName;
+            updateContent();
+
+            // Close sidebar on mobile after selection
+            if (window.innerWidth < 768) {
+                sidebarCollapsed = true;
+                updateSidebarVisibility();
+            }
+        }
+
+        function updateContent() {
+            const aboutContent = document.getElementById('about-content');
+            const emptyContent = document.getElementById('empty-content');
+
+            if (currentTab === 'about.js') {
+                aboutContent.style.display = 'flex';
+                emptyContent.style.display = 'none';
+            } else {
+                aboutContent.style.display = 'none';
+                emptyContent.style.display = 'flex';
+                
+                // Update empty state text
+                const title = emptyContent.querySelector('h3');
+                const description = emptyContent.querySelector('p');
+                title.textContent = 'This file is empty';
+                description.textContent = `Content for ${currentTab} coming soon...`;
+            }
+        }
+
+        // Tab clicking functionality
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                if (this.querySelector('.tab-close') && event.target.classList.contains('tab-close')) {
+                    return; // Don't switch tab if close button is clicked
+                }
+                
+                const tabName = this.getAttribute('data-tab');
+                
+                // Update active tab
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Update sidebar selection
+                document.querySelectorAll('.file-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+                
+                // Find and activate corresponding file item
+                document.querySelectorAll('.file-item').forEach(item => {
+                    if (item.textContent.trim() === tabName) {
+                        item.classList.add('active');
+                    }
+                });
+                
+                currentTab = tabName;
+                updateContent();
+            });
+        });
+
+        // Close tab functionality
+        document.querySelectorAll('.tab-close').forEach(closeBtn => {
+            closeBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                // In a real implementation, you would remove the tab
+                // For demo purposes, we'll just prevent the default action
+                console.log('Close tab clicked');
+            });
+        });
+    </script>
+</body>
+</html>
